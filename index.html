@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UmarTech – Your Trusted Phone Expert</title>
+<meta name="description" content="UmarTech – Mobile phone sales and repair services in Hyderabad. Password unlock, SIM repair, screen replacement and more."/>
+<style>
+  :root {
+    --primary:#0f4c81;--primary-light:#1a6db5;--accent:#f0a500;
+    --dark:#0a0f1e;--dark2:#111827;--text:#1f2937;--muted:#6b7280;
+    --light:#f8fafc;--white:#ffffff;--border:#e5e7eb;--radius:12px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--white);}
+  a{text-decoration:none;color:inherit;}
+  nav{position:sticky;top:0;z-index:100;background:var(--dark);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:64px;box-shadow:0 2px 12px rgba(0,0,0,0.3);}
+  .nav-logo{display:flex;align-items:center;gap:10px;}
+  .nav-logo-icon{width:38px;height:38px;border-radius:8px;background:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:var(--white);}
+  .nav-logo span{font-size:20px;font-weight:700;color:var(--white);}
+  .nav-logo span b{color:var(--accent);}
+  .nav-links{display:flex;gap:28px;align-items:center;}
+  .nav-links a{color:#cbd5e1;font-size:14px;font-weight:500;transition:color .2s;}
+  .nav-links a:hover{color:var(--accent);}
+  .nav-wa{background:#25d366;color:var(--white);padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+  .hamburger span{width:24px;height:2px;background:var(--white);border-radius:2px;display:block;}
+  .mobile-menu{display:none;flex-direction:column;background:var(--dark2);padding:16px 5%;gap:12px;}
+  .mobile-menu a{color:#cbd5e1;font-size:15px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);}
+  .mobile-menu.open{display:flex;}
+  .hero{background:linear-gradient(135deg,var(--dark) 0%,var(--dark2) 40%,#0f3460 100%);min-height:88vh;display:flex;align-items:center;padding:60px 5%;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(15,76,129,0.4) 0%,transparent 70%);}
+  .hero-content{position:relative;z-index:1;max-width:560px;}
+  .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(240,165,0,0.15);border:1px solid rgba(240,165,0,0.4);color:var(--accent);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;margin-bottom:24px;letter-spacing:.05em;text-transform:uppercase;}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;color:var(--white);line-height:1.15;margin-bottom:16px;}
+  .hero h1 span{color:var(--accent);}
+  .hero p{font-size:17px;color:#94a3b8;line-height:1.7;margin-bottom:32px;}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn-primary{background:var(--primary);color:var(--white);padding:13px 28px;border-radius:8px;font-weight:600;font-size:15px;transition:background .2s;}
+  .btn-primary:hover{background:var(--primary-light);}
+  .btn-outline{border:1.5px solid rgba(255,255,255,0.25);color:var(--white);padding:13px 28px;border-radius:8px;font-weight:600;font-size:15px;}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+  .hero-stats{display:flex;gap:32px;margin-top:48px;flex-wrap:wrap;}
+  .hero-stat .num{font-size:28px;font-weight:800;color:var(--accent);}
+  .hero-stat .lbl{font-size:13px;color:#64748b;margin-top:2px;}
+  section{padding:72px 5%;}
+  .section-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);margin-bottom:10px;}
+  .section-title{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:800;color:var(--dark);margin-bottom:12px;}
+  .section-sub{font-size:16px;color:var(--muted);max-width:540px;line-height:1.6;margin-bottom:40px;}
+  .services-section{background:var(--light);}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+  .service-card{background:var(--white);border-radius:var(--radius);padding:28px 24px;border:1px solid var(--border);transition:box-shadow .2s,transform .2s;}
+  .service-card:hover{box-shadow:0 2px 16px rgba(0,0,0,0.08);transform:translateY(-3px);}
+  .service-icon{font-size:32px;margin-bottom:14px;}
+  .service-card h3{font-size:17px;font-weight:700;margin-bottom:8px;color:var(--dark);}
+  .service-card p{font-size:14px;color:var(--muted);line-height:1.6;}
+  .phones-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+  .phone-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;transition:box-shadow .2s,transform .2s;}
+  .phone-card:hover{box-shadow:0 2px 16px rgba(0,0,0,0.08);transform:translateY(-3px);}
+  .phone-img-wrap{position:relative;aspect-ratio:1/1;background:#f1f5f9;overflow:hidden;}
+  .phone-img-wrap img{width:100%;height:100%;object-fit:cover;}
+  .phone-badge{position:absolute;top:10px;left:10px;background:var(--primary);color:var(--white);font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;}
+  .phone-badge.accent{background:var(--accent);color:var(--dark);}
+  .phone-info{padding:16px;}
+  .phone-info h3{font-size:15px;font-weight:700;margin-bottom:6px;color:var(--dark);}
+  .phone-price{font-size:16px;font-weight:800;color:var(--primary);}
+  .phone-wa{display:inline-flex;align-items:center;gap:5px;background:#25d366;color:var(--white);font-size:12px;font-weight:600;padding:6px 12px;border-radius:6px;margin-top:10px;}
+  .why-section{background:var(--dark);}
+  .why-section .section-label{color:var(--accent);}
+  .why-section .section-title{color:var(--white);}
+  .why-section .section-sub{color:#94a3b8;}
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;}
+  .why-card{text-align:center;padding:28px 16px;}
+  .why-icon{font-size:36px;margin-bottom:14px;}
+  .why-card h3{font-size:16px;font-weight:700;color:var(--white);margin-bottom:8px;}
+  .why-card p{font-size:13px;color:#64748b;line-height:1.6;}
+  .contact-section{background:var(--light);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+  .contact-info{display:flex;flex-direction:column;gap:16px;}
+  .contact-item{display:flex;align-items:center;gap:14px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;}
+  .contact-icon{font-size:22px;}
+  .contact-item p{font-size:13px;color:var(--muted);margin-bottom:2px;}
+  .contact-item strong{font-size:15px;color:var(--dark);}
+  .socials-row{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;}
+  .social-btn{display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:8px;font-size:13px;font-weight:600;border:1.5px solid var(--border);transition:all .2s;}
+  .social-btn:hover{border-color:var(--primary);color:var(--primary);}
+  .map-placeholder{background:linear-gradient(135deg,var(--dark) 0%,#0f3460 100%);border-radius:var(--radius);height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--white);text-align:center;gap:8px;}
+  .map-placeholder span{font-size:40px;}
+  .map-placeholder p{font-size:15px;opacity:.8;}
+  footer{background:var(--dark2);color:#94a3b8;padding:32px 5%;text-align:center;font-size:13px;border-top:1px solid rgba(255,255,255,0.06);}
+  footer strong{color:var(--white);}
+  .footer-admin{margin-top:12px;}
+  .footer-admin a{color:#374151;font-size:11px;padding:4px 10px;border-radius:4px;border:1px solid #1f2937;}
+  .footer-admin a:hover{color:#6b7280;}
+  .loading-msg{text-align:center;padding:40px;color:var(--muted);font-size:14px;}
+  @media(max-width:768px){
+    .nav-links{display:none;}.hamburger{display:flex;}
+    .contact-grid{grid-template-columns:1fr;}
+    .hero{min-height:auto;padding:48px 5%;}
+    section{padding:48px 5%;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">UT</div>
+    <span>Umar<b>Tech</b></span>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#phones">Phones</a>
+    <a href="#contact">Contact</a>
+    <a id="nav-wa" href="#" class="nav-wa" target="_blank">💬 WhatsApp</a>
+  </div>
+  <button class="hamburger" onclick="document.getElementById('mob-menu').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div id="mob-menu" class="mobile-menu">
+  <a href="#services" onclick="document.getElementById('mob-menu').classList.remove('open')">Services</a>
+  <a href="#phones" onclick="document.getElementById('mob-menu').classList.remove('open')">Phones</a>
+  <a href="#contact" onclick="document.getElementById('mob-menu').classList.remove('open')">Contact</a>
+  <a id="mob-wa" href="#" target="_blank">💬 WhatsApp Us</a>
+</div>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">📍 Hyderabad, Sindh</div>
+    <h1>Phone problems?<br><span>We fix them fast.</span></h1>
+    <p id="hero-tagline">UmarTech — your trusted local expert for mobile phone sales, repairs, and software services.</p>
+    <div class="hero-btns">
+      <a id="hero-wa" href="#" class="btn-primary" target="_blank">💬 Chat on WhatsApp</a>
+      <a href="#services" class="btn-outline">Our Services →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">500+</div><div class="lbl">Phones repaired</div></div>
+      <div class="hero-stat"><div class="num">6+</div><div class="lbl">Services offered</div></div>
+      <div class="hero-stat"><div class="num">Same day</div><div class="lbl">Most repairs</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="services-section" id="services">
+  <div class="section-label">What we do</div>
+  <div class="section-title">Expert repair services</div>
+  <div class="section-sub">From password unlocks to full software flashing — we handle it all.</div>
+  <div class="services-grid" id="services-grid"><div class="loading-msg">Loading services...</div></div>
+</section>
+
+<section id="phones">
+  <div class="section-label">In stock now</div>
+  <div class="section-title">Phones for sale</div>
+  <div class="section-sub">Latest models at the best prices. WhatsApp us to check availability.</div>
+  <div class="phones-grid" id="phones-grid"><div class="loading-msg">Loading phones...</div></div>
+</section>
+
+<section class="why-section">
+  <div class="section-label">Why UmarTech</div>
+  <div class="section-title">Why customers trust us</div>
+  <div class="section-sub" style="color:#94a3b8">We're not just a shop — we're your go-to phone expert.</div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">⚡</div><h3>Fast service</h3><p>Most repairs done same day. No waiting weeks.</p></div>
+    <div class="why-card"><div class="why-icon">✅</div><h3>Genuine parts</h3><p>We only use quality parts with warranty.</p></div>
+    <div class="why-card"><div class="why-icon">💰</div><h3>Fair prices</h3><p>No hidden charges. Price told upfront.</p></div>
+    <div class="why-card"><div class="why-icon">🤝</div><h3>Trusted expert</h3><p>Umar personally handles every job.</p></div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="section-label">Get in touch</div>
+  <div class="section-title">Visit us or call anytime</div>
+  <div class="section-sub">We're here to help — walk in or message us on WhatsApp.</div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item"><span class="contact-icon">📞</span><div><p>Phone / WhatsApp</p><strong id="c-phone">Loading...</strong></div></div>
+      <div class="contact-item"><span class="contact-icon">📧</span><div><p>Email</p><strong id="c-email">Loading...</strong></div></div>
+      <div class="contact-item"><span class="contact-icon">📍</span><div><p>Address</p><strong id="c-address">Loading...</strong></div></div>
+      <div class="socials-row" id="socials-row"></div>
+    </div>
+    <div class="map-placeholder">
+      <span>📍</span><p id="map-addr">Hyderabad, Sindh</p><small>Visit us at our shop</small>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© <span id="yr"></span> <strong>UmarTech</strong> — All rights reserved.</p>
+  <p style="margin-top:6px" id="f-addr"></p>
+  <div class="footer-admin"><a href="admin.html">⚙ Admin</a></div>
+</footer>
+
+<!-- ✅ REPLACE THIS firebaseConfig with YOUR OWN from Firebase Console -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, getDoc, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyDH2dLlYA3ALr9FDaaBP6HuM0CibTOz2TM",
+  authDomain: "umartech-fb5a2.firebaseapp.com",
+  projectId: "umartech-fb5a2",
+  storageBucket: "umartech-fb5a2.firebasestorage.app",
+  messagingSenderId: "223553412357",
+  appId: "1:223553412357:web:6cdcfb729f51f717cd6b6c"
+};
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const DEFAULT_INFO = {
+  name:"UmarTech", tagline:"Your trusted phone expert in Hyderabad",
+  phone:"+92 300 0000000", whatsapp:"923000000000",
+  email:"info@umartech.pk", address:"Shop #1, Main Mobile Market, Hyderabad, Sindh",
+  facebook:"https://facebook.com/umartech",
+  instagram:"https://instagram.com/umartech",
+  tiktok:"https://tiktok.com/@umartech"
+};
+const DEFAULT_PHONES = [
+  {id:"p1",name:"Samsung Galaxy A55",price:"PKR 85,000",img:"https://placehold.co/300x300/1a1a2e/ffffff?text=Samsung+A55",badge:"Hot"},
+  {id:"p2",name:"iPhone 14",price:"PKR 210,000",img:"https://placehold.co/300x300/1a1a2e/ffffff?text=iPhone+14",badge:"Popular"},
+  {id:"p3",name:"Vivo Y27",price:"PKR 42,000",img:"https://placehold.co/300x300/1a1a2e/ffffff?text=Vivo+Y27",badge:""},
+  {id:"p4",name:"Oppo A78",price:"PKR 55,000",img:"https://placehold.co/300x300/1a1a2e/ffffff?text=Oppo+A78",badge:"New"},
+  {id:"p5",name:"Tecno Spark 20",price:"PKR 35,000",img:"https://placehold.co/300x300/1a1a2e/ffffff?text=Tecno+Spark+20",badge:""},
+  {id:"p6",name:"Xiaomi Redmi 13C",price:"PKR 38,000",img:"https://placehold.co/300x300/1a1a2e/ffffff?text=Redmi+13C",badge:"Budget Pick"}
+];
+const DEFAULT_SERVICES = [
+  {id:"s1",icon:"🔓",title:"Password Unlock",desc:"Forgot your PIN or pattern? We unlock all Android & iPhone models safely."},
+  {id:"s2",icon:"📶",title:"SIM Repair",desc:"SIM not reading or network issues? We fix SIM tray and software problems."},
+  {id:"s3",icon:"🔧",title:"Screen Repair",desc:"Cracked or dead screen? We replace displays for all major brands."},
+  {id:"s4",icon:"⚡",title:"Battery Replacement",desc:"Battery draining fast? We replace with genuine parts, same day."},
+  {id:"s5",icon:"💾",title:"Software Flashing",desc:"Phone stuck or slow? We flash latest software to restore performance."},
+  {id:"s6",icon:"📡",title:"Network Unlock",desc:"Locked to one network? We unlock your phone to work with any SIM."}
+];
+
+function applyInfo(info) {
+  const wa = 'https://wa.me/' + info.whatsapp;
+  document.getElementById('nav-wa').href = wa;
+  document.getElementById('mob-wa').href = wa;
+  document.getElementById('hero-wa').href = wa;
+  document.getElementById('hero-tagline').textContent = info.tagline;
+  document.getElementById('c-phone').textContent = info.phone;
+  document.getElementById('c-email').textContent = info.email;
+  document.getElementById('c-address').textContent = info.address;
+  document.getElementById('map-addr').textContent = info.address;
+  document.getElementById('f-addr').textContent = info.address;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const socials = [];
+  if(info.facebook) socials.push(['📘 Facebook',info.facebook]);
+  if(info.instagram) socials.push(['📸 Instagram',info.instagram]);
+  if(info.tiktok) socials.push(['🎵 TikTok',info.tiktok]);
+  document.getElementById('socials-row').innerHTML = socials
+    .map(([l,u])=>`<a href="${u}" target="_blank" class="social-btn">${l}</a>`).join('');
+}
+
+function renderPhones(phones) {
+  document.getElementById('phones-grid').innerHTML = phones.map(p => {
+    const badge = p.badge ? `<div class="phone-badge${p.badge==='Hot'||p.badge==='New'?' accent':''}">${p.badge}</div>` : '';
+    return `<div class="phone-card">
+      <div class="phone-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/300x300/1a1a2e/ffffff?text=Phone'"/>
+        ${badge}
+      </div>
+      <div class="phone-info">
+        <h3>${p.name}</h3>
+        <div class="phone-price">${p.price}</div>
+        <a href="https://wa.me/?text=Hi%2C%20I'm%20interested%20in%20${encodeURIComponent(p.name)}" class="phone-wa" target="_blank">💬 Enquire</a>
+      </div>
+    </div>`;
+  }).join('') || '<div class="loading-msg">No phones listed yet.</div>';
+}
+
+function renderServices(services) {
+  document.getElementById('services-grid').innerHTML = services.map(s =>
+    `<div class="service-card"><div class="service-icon">${s.icon}</div><h3>${s.title}</h3><p>${s.desc}</p></div>`
+  ).join('') || '<div class="loading-msg">No services listed yet.</div>';
+}
+
+async function loadData() {
+  try {
+    const infoDoc = await getDoc(doc(db,'settings','info'));
+    applyInfo(infoDoc.exists() ? infoDoc.data() : DEFAULT_INFO);
+
+    onSnapshot(collection(db,'phones'), snap => {
+      const phones = snap.empty ? DEFAULT_PHONES : snap.docs.map(d=>({id:d.id,...d.data()}));
+      renderPhones(phones);
+    });
+
+    onSnapshot(collection(db,'services'), snap => {
+      const services = snap.empty ? DEFAULT_SERVICES : snap.docs.map(d=>({id:d.id,...d.data()}));
+      renderServices(services);
+    });
+
+    onSnapshot(doc(db,'settings','info'), snap => {
+      if(snap.exists()) applyInfo(snap.data());
+    });
+
+  } catch(e) {
+    console.warn('Firebase not configured yet, using defaults.', e);
+    applyInfo(DEFAULT_INFO);
+    renderPhones(DEFAULT_PHONES);
+    renderServices(DEFAULT_SERVICES);
+  }
+}
+
+loadData();
+</script>
+</body>
+</html>

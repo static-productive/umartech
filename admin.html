@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UmarTech – Admin Panel</title>
+<style>
+  :root{--primary:#0f4c81;--primary-light:#1a6db5;--accent:#f0a500;--dark:#0a0f1e;--dark2:#111827;--text:#1f2937;--muted:#6b7280;--light:#f8fafc;--white:#ffffff;--border:#e5e7eb;--radius:10px;--danger:#dc2626;--success:#16a34a;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--light);color:var(--text);}
+  #login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--dark) 0%,#0f3460 100%);}
+  .login-box{background:var(--white);border-radius:16px;padding:40px 36px;width:100%;max-width:380px;box-shadow:0 8px 32px rgba(0,0,0,0.3);}
+  .login-logo{display:flex;align-items:center;gap:10px;margin-bottom:28px;justify-content:center;}
+  .login-logo-icon{width:44px;height:44px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:var(--white);}
+  .login-logo span{font-size:22px;font-weight:800;color:var(--dark);}
+  .login-logo span b{color:var(--accent);}
+  .login-box h2{font-size:18px;font-weight:700;margin-bottom:6px;text-align:center;}
+  .login-box p{font-size:13px;color:var(--muted);text-align:center;margin-bottom:28px;}
+  .fg{margin-bottom:16px;}
+  .fg label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--text);}
+  .fg input,.fg select,.fg textarea{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;color:var(--text);background:var(--white);font-family:inherit;}
+  .fg input:focus{outline:none;border-color:var(--primary);}
+  .btn{width:100%;padding:11px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;border:none;}
+  .btn-primary-full{background:var(--primary);color:var(--white);}
+  .login-err{color:var(--danger);font-size:13px;text-align:center;margin-top:10px;display:none;}
+  #admin-screen{display:none;min-height:100vh;}
+  .admin-header{background:var(--dark);color:var(--white);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+  .admin-header h1{font-size:17px;font-weight:700;}
+  .admin-header h1 span{color:var(--accent);}
+  .header-actions{display:flex;gap:10px;align-items:center;}
+  .hbtn{padding:7px 14px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;border:none;}
+  .hbtn-outline{background:transparent;border:1.5px solid rgba(255,255,255,0.2);color:var(--white);}
+  .hbtn-danger{background:transparent;border:1.5px solid rgba(220,38,38,0.4);color:#fca5a5;}
+  .admin-tabs{background:var(--white);border-bottom:1px solid var(--border);padding:0 24px;display:flex;gap:0;}
+  .tab-btn{padding:14px 20px;font-size:14px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--muted);border-bottom:2.5px solid transparent;transition:color .2s,border-color .2s;}
+  .tab-btn.active{color:var(--primary);border-bottom-color:var(--primary);}
+  .admin-body{padding:24px;max-width:1100px;margin:0 auto;}
+  .panel{display:none;}
+  .panel.active{display:block;}
+  .panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+  .panel-title{font-size:18px;font-weight:700;color:var(--dark);}
+  .add-btn{background:var(--primary);color:var(--white);padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;}
+  .phones-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);}
+  .phones-table th{background:#f1f5f9;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:12px 16px;text-align:left;}
+  .phones-table td{padding:12px 16px;border-top:1px solid var(--border);font-size:14px;vertical-align:middle;}
+  .phone-thumb{width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--border);}
+  .badge-pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;background:#dbeafe;color:#1d4ed8;}
+  .action-btns{display:flex;gap:8px;}
+  .edit-btn{padding:5px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;background:#eff6ff;color:var(--primary);border:1px solid #bfdbfe;}
+  .del-btn{padding:5px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;background:#fef2f2;color:var(--danger);border:1px solid #fecaca;}
+  .services-admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;}
+  .service-admin-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px;}
+  .service-admin-card .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
+  .service-admin-card .icon-edit{font-size:28px;}
+  .service-admin-card h3{font-size:15px;font-weight:700;margin-bottom:6px;color:var(--dark);}
+  .service-admin-card p{font-size:13px;color:var(--muted);line-height:1.5;}
+  .info-form{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:28px;max-width:600px;}
+  .info-form .save-btn{background:var(--primary);color:var(--white);padding:10px 24px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:none;margin-top:8px;}
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;align-items:center;justify-content:center;padding:20px;}
+  .modal-overlay.open{display:flex;}
+  .modal{background:var(--white);border-radius:14px;padding:28px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;}
+  .modal h2{font-size:18px;font-weight:700;margin-bottom:20px;color:var(--dark);}
+  .modal-hint{font-size:12px;color:var(--muted);margin-top:4px;}
+  .modal-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;}
+  .mbtn{padding:9px 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:none;}
+  .mbtn-cancel{background:#f1f5f9;color:var(--text);}
+  .mbtn-save{background:var(--primary);color:var(--white);}
+  .toast{position:fixed;bottom:24px;right:24px;background:#1f2937;color:var(--white);padding:12px 20px;border-radius:10px;font-size:14px;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;}
+  .toast.show{opacity:1;}
+  .saving-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:300;align-items:center;justify-content:center;}
+  .saving-overlay.show{display:flex;}
+  .saving-box{background:var(--white);border-radius:12px;padding:24px 36px;font-size:15px;font-weight:600;color:var(--text);}
+</style>
+</head>
+<body>
+
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo"><div class="login-logo-icon">UT</div><span>Umar<b>Tech</b></span></div>
+    <h2>Admin Login</h2>
+    <p>Only for shop owner</p>
+    <div class="fg"><label>Password</label><input type="password" id="pw-input" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+    <button class="btn btn-primary-full" onclick="doLogin()">Log In</button>
+    <p class="login-err" id="login-err">Wrong password. Try again.</p>
+    <p style="font-size:11px;color:#9ca3af;text-align:center;margin-top:16px"></p>
+  </div>
+</div>
+
+<div id="admin-screen">
+  <div class="admin-header">
+    <h1>UmarTech <span>Admin</span></h1>
+    <div class="header-actions">
+      <button class="hbtn hbtn-outline" onclick="viewWebsite()">👁 View Website</button>
+      <button class="hbtn hbtn-danger" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+  <div class="admin-tabs">
+    <button class="tab-btn active" onclick="switchTab('phones',this)">📱 Phones</button>
+    <button class="tab-btn" onclick="switchTab('services',this)">🔧 Services</button>
+    <button class="tab-btn" onclick="switchTab('info',this)">🏪 Shop Info</button>
+  </div>
+  <div class="admin-body">
+
+    <div class="panel active" id="tab-phones">
+      <div class="panel-header">
+        <div class="panel-title">Phones for sale</div>
+        <button class="add-btn" onclick="openPhoneModal(null)">+ Add Phone</button>
+      </div>
+      <table class="phones-table">
+        <thead><tr><th>Photo</th><th>Name</th><th>Price</th><th>Badge</th><th>Actions</th></tr></thead>
+        <tbody id="phones-tbody"><tr><td colspan="5" style="text-align:center;padding:24px;color:var(--muted)">Loading...</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="panel" id="tab-services">
+      <div class="panel-header">
+        <div class="panel-title">Repair services</div>
+        <button class="add-btn" onclick="openServiceModal(null)">+ Add Service</button>
+      </div>
+      <div class="services-admin-grid" id="services-admin-grid"></div>
+    </div>
+
+    <div class="panel" id="tab-info">
+      <div class="panel-title" style="margin-bottom:20px">Shop information</div>
+      <div class="info-form">
+        <div class="fg"><label>Tagline</label><input id="i-tagline"/></div>
+        <div class="fg"><label>Phone number</label><input id="i-phone"/></div>
+        <div class="fg"><label>WhatsApp (digits only e.g. 923001234567)</label><input id="i-wa"/></div>
+        <div class="fg"><label>Email</label><input id="i-email"/></div>
+        <div class="fg"><label>Address</label><input id="i-address"/></div>
+        <div class="fg"><label>Facebook URL</label><input id="i-fb"/></div>
+        <div class="fg"><label>Instagram URL</label><input id="i-ig"/></div>
+        <div class="fg"><label>TikTok URL</label><input id="i-tt"/></div>
+        <button class="save-btn" onclick="saveInfo()">Save Changes — Goes Live Instantly</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="phone-modal">
+  <div class="modal">
+    <h2 id="phone-modal-title">Add Phone</h2>
+    <input type="hidden" id="pm-id"/>
+    <div class="fg"><label>Phone name</label><input id="pm-name" placeholder="e.g. Samsung Galaxy A55"/></div>
+    <div class="fg"><label>Price</label><input id="pm-price" placeholder="e.g. PKR 85,000"/></div>
+    <div class="fg">
+      <label>Image URL</label>
+      <input id="pm-img" placeholder="Paste image link here"/>
+      <p class="modal-hint">Upload photo free at <a href="https://imgbb.com" target="_blank" style="color:var(--primary)">imgbb.com</a> → copy Direct Link → paste here.</p>
+    </div>
+    <div class="fg"><label>Badge</label>
+      <select id="pm-badge">
+        <option value="">None</option><option value="New">New</option><option value="Hot">Hot</option>
+        <option value="Popular">Popular</option><option value="Budget Pick">Budget Pick</option><option value="Sale">Sale</option>
+      </select>
+    </div>
+    <div class="modal-btns">
+      <button class="mbtn mbtn-cancel" onclick="closeModal('phone-modal')">Cancel</button>
+      <button class="mbtn mbtn-save" onclick="savePhone()">Save — Goes Live Now ✅</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="service-modal">
+  <div class="modal">
+    <h2 id="service-modal-title">Add Service</h2>
+    <input type="hidden" id="sm-id"/>
+    <div class="fg"><label>Icon (emoji)</label><input id="sm-icon" placeholder="e.g. 🔧"/></div>
+    <div class="fg"><label>Service name</label><input id="sm-title" placeholder="e.g. Battery Replacement"/></div>
+    <div class="fg"><label>Description</label><input id="sm-desc" placeholder="Short description"/></div>
+    <div class="modal-btns">
+      <button class="mbtn mbtn-cancel" onclick="closeModal('service-modal')">Cancel</button>
+      <button class="mbtn mbtn-save" onclick="saveService()">Save — Goes Live Now ✅</button>
+    </div>
+  </div>
+</div>
+
+<div class="saving-overlay" id="saving-overlay"><div class="saving-box">⏳ Saving to cloud...</div></div>
+<div class="toast" id="toast"></div>
+
+<!-- ✅ REPLACE THIS firebaseConfig with YOUR OWN from Firebase Console -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, setDoc, deleteDoc, getDoc, collection, getDocs, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// ✅ Your Firebase config (this is correct)
+const firebaseConfig = {
+  apiKey: "AIzaSyDH2dLlYA3ALr9FDaaBP6HuM0CibTOz2TM",
+  authDomain: "umartech-fb5a2.firebaseapp.com",
+  projectId: "umartech-fb5a2",
+  storageBucket: "umartech-fb5a2.firebasestorage.app",
+  messagingSenderId: "223553412357",
+  appId: "1:223553412357:web:6cdcfb729f51f717cd6b6c"
+};
+
+// ✅ Initialize Firebase ONCE
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+
+const PASS = 'umartech2024';
+let phonesData = [];
+let servicesData = [];
+window.doLogin = function() {
+  if(document.getElementById('pw-input').value === PASS) {
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('admin-screen').style.display='block';
+    startListeners();
+  } else {
+    document.getElementById('login-err').style.display='block';
+  }
+};
+
+window.doLogout = function() {
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('admin-screen').style.display='none';
+  document.getElementById('pw-input').value='';
+};
+
+window.viewWebsite = function() {
+  window.open('index.html','_blank');
+};
+
+window.switchTab = function(name, btn) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+};
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function saving(show) {
+  document.getElementById('saving-overlay').classList.toggle('show',show);
+}
+
+function startListeners() {
+
+  onSnapshot(collection(db,'phones'), snap => {
+    phonesData = snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderPhonesTable();
+  });
+  onSnapshot(collection(db,'services'), snap => {
+    servicesData = snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderServicesGrid();
+  });
+  getDoc(doc(db,'settings','info')).then(snap => {
+    if(snap.exists()) fillInfoForm(snap.data());
+  });
+}
+
+function renderPhonesTable() {
+  document.getElementById('phones-tbody').innerHTML = phonesData.length
+    ? phonesData.map(p=>`<tr>
+        <td><img src="${p.img}" class="phone-thumb" onerror="this.src='https://placehold.co/48x48/e5e7eb/6b7280?text=?'"/></td>
+        <td>${p.name}</td><td>${p.price}</td>
+        <td>${p.badge?`<span class="badge-pill">${p.badge}</span>`:'—'}</td>
+        <td><div class="action-btns">
+          <button class="edit-btn" onclick="openPhoneModal('${p.id}')">Edit</button>
+          <button class="del-btn" onclick="deletePhone('${p.id}')">Delete</button>
+        </div></td>
+      </tr>`).join('')
+    : '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--muted)">No phones yet. Click + Add Phone.</td></tr>';
+}
+
+function renderServicesGrid() {
+  document.getElementById('services-admin-grid').innerHTML = servicesData.map(s=>`
+    <div class="service-admin-card">
+      <div class="top"><span class="icon-edit">${s.icon}</span>
+        <div class="action-btns">
+          <button class="edit-btn" onclick="openServiceModal('${s.id}')">Edit</button>
+          <button class="del-btn" onclick="deleteService('${s.id}')">Delete</button>
+        </div>
+      </div>
+      <h3>${s.title}</h3><p>${s.desc}</p>
+    </div>`).join('') || '<p style="color:var(--muted)">No services yet.</p>';
+}
+
+function fillInfoForm(info) {
+  document.getElementById('i-tagline').value=info.tagline||'';
+  document.getElementById('i-phone').value=info.phone||'';
+  document.getElementById('i-wa').value=info.whatsapp||'';
+  document.getElementById('i-email').value=info.email||'';
+  document.getElementById('i-address').value=info.address||'';
+  document.getElementById('i-fb').value=info.facebook||'';
+  document.getElementById('i-ig').value=info.instagram||'';
+  document.getElementById('i-tt').value=info.tiktok||'';
+}
+
+window.openPhoneModal = function(id) {
+  document.getElementById('phone-modal-title').textContent = id ? 'Edit Phone' : 'Add Phone';
+  if(id) {
+    const p = phonesData.find(x=>x.id===id)||{};
+    document.getElementById('pm-id').value=id;
+    document.getElementById('pm-name').value=p.name||'';
+    document.getElementById('pm-price').value=p.price||'';
+    document.getElementById('pm-img').value=p.img||'';
+    document.getElementById('pm-badge').value=p.badge||'';
+  } else {
+    ['pm-id','pm-name','pm-price','pm-img'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('pm-badge').value='';
+  }
+  document.getElementById('phone-modal').classList.add('open');
+};
+
+window.savePhone = async function() {
+  saving(true);
+  const id = document.getElementById('pm-id').value || ('phone_'+Date.now());
+  const data = {
+    name: document.getElementById('pm-name').value,
+    price: document.getElementById('pm-price').value,
+    img: document.getElementById('pm-img').value || 'https://placehold.co/300x300/1a1a2e/ffffff?text=Phone',
+    badge: document.getElementById('pm-badge').value,
+    updatedAt: serverTimestamp()
+  };
+  try {
+    await setDoc(doc(db,'phones',id), data);
+    closeModal('phone-modal');
+    toast('✅ Phone saved! Website updated live.');
+  } catch(e) { toast('❌ Error: '+e.message); }
+  saving(false);
+};
+
+window.deletePhone = async function(id) {
+  if(!confirm('Delete this phone from website?')) return;
+  saving(true);
+  try { await deleteDoc(doc(db,'phones',id)); toast('Phone removed.'); }
+  catch(e) { toast('Error: '+e.message); }
+  saving(false);
+};
+
+window.openServiceModal = function(id) {
+  document.getElementById('service-modal-title').textContent = id ? 'Edit Service' : 'Add Service';
+  if(id) {
+    const s = servicesData.find(x=>x.id===id)||{};
+    document.getElementById('sm-id').value=id;
+    document.getElementById('sm-icon').value=s.icon||'';
+    document.getElementById('sm-title').value=s.title||'';
+    document.getElementById('sm-desc').value=s.desc||'';
+  } else {
+    ['sm-id','sm-icon','sm-title','sm-desc'].forEach(i=>document.getElementById(i).value='');
+  }
+  document.getElementById('service-modal').classList.add('open');
+};
+
+window.saveService = async function() {
+  saving(true);
+  const id = document.getElementById('sm-id').value || ('service_'+Date.now());
+  const data = {
+    icon: document.getElementById('sm-icon').value||'📱',
+    title: document.getElementById('sm-title').value,
+    desc: document.getElementById('sm-desc').value,
+    updatedAt: serverTimestamp()
+  };
+  try {
+    await setDoc(doc(db,'services',id), data);
+    closeModal('service-modal');
+    toast('✅ Service saved! Website updated live.');
+  } catch(e) { toast('❌ Error: '+e.message); }
+  saving(false);
+};
+
+window.deleteService = async function(id) {
+  if(!confirm('Delete this service?')) return;
+  saving(true);
+  try { await deleteDoc(doc(db,'services',id)); toast('Service removed.'); }
+  catch(e) { toast('Error: '+e.message); }
+  saving(false);
+};
+
+window.saveInfo = async function() {
+  saving(true);
+  const data = {
+    tagline: document.getElementById('i-tagline').value,
+    phone: document.getElementById('i-phone').value,
+    whatsapp: document.getElementById('i-wa').value,
+    email: document.getElementById('i-email').value,
+    address: document.getElementById('i-address').value,
+    facebook: document.getElementById('i-fb').value,
+    instagram: document.getElementById('i-ig').value,
+    tiktok: document.getElementById('i-tt').value,
+    updatedAt: serverTimestamp()
+  };
+  try {
+    await setDoc(doc(db,'settings','info'), data);
+    toast('✅ Shop info saved! Website updated live for everyone.');
+  } catch(e) { toast('❌ Error: '+e.message); }
+  saving(false);
+};
+
+window.closeModal = function(id) { document.getElementById(id).classList.remove('open'); };
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e=>{ if(e.target===m) m.classList.remove('open'); });
+});
+</script>
+</body>
+</html>
