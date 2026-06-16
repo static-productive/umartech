@@ -135,9 +135,9 @@
       <a href="#services" class="btn-outline">Our Services →</a>
     </div>
     <div class="hero-stats">
-      <div class="hero-stat"><div class="num">500+</div><div class="lbl">Phones repaired</div></div>
-      <div class="hero-stat"><div class="num">6+</div><div class="lbl">Services offered</div></div>
-      <div class="hero-stat"><div class="num">Same day</div><div class="lbl">Most repairs</div></div>
+      <div class="hero-stat"><div class="num">100+</div><div class="lbl">Phones repaired</div></div>
+      <div class="hero-stat"><div class="num">10+</div><div class="lbl">Services offered</div></div>
+      <div class="hero-stat"><div class="num">one day</div><div class="lbl">Most repairs</div></div>
     </div>
   </div>
 </section>
@@ -194,7 +194,7 @@
 <!-- ✅ REPLACE THIS firebaseConfig with YOUR OWN from Firebase Console -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, doc, getDoc, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, doc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -205,6 +205,7 @@ const firebaseConfig = {
   messagingSenderId: "223553412357",
   appId: "1:223553412357:web:6cdcfb729f51f717cd6b6c"
 };
+
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
@@ -277,43 +278,55 @@ function renderServices(services) {
   ).join('') || '<div class="loading-msg">No services listed yet.</div>';
 }
 
-async function loadData() {
-  try {
-    const infoDoc = await getDoc(doc(db,'settings','info'));
-    applyInfo(infoDoc.exists() ? infoDoc.data() : DEFAULT_INFO);
+function loadData() {
+  // Settings (real-time)
+  onSnapshot(
+    doc(db, 'settings', 'info'),
+    snap => applyInfo(snap.exists() ? snap.data() : DEFAULT_INFO),
+    err => {
+      console.error('Settings listener error:', err);
+      applyInfo(DEFAULT_INFO);
+    }
+  );
 
-    onSnapshot(collection(db,'phones'), snap => {
-      const phones = snap.empty ? DEFAULT_PHONES : snap.docs.map(d=>({id:d.id,...d.data()}));
+  // Phones (real-time)
+  onSnapshot(
+    collection(db, 'phones'),
+    snap => {
+      const phones = snap.empty ? DEFAULT_PHONES : snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderPhones(phones);
-    });
+    },
+    err => {
+      console.error('Phones listener error:', err);
+      renderPhones(DEFAULT_PHONES);
+    }
+  );
 
-    onSnapshot(collection(db,'services'), snap => {
-      const services = snap.empty ? DEFAULT_SERVICES : snap.docs.map(d=>({id:d.id,...d.data()}));
+  // Services (real-time)
+  onSnapshot(
+    collection(db, 'services'),
+    snap => {
+      const services = snap.empty ? DEFAULT_SERVICES : snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderServices(services);
-    });
-
-    onSnapshot(doc(db,'settings','info'), snap => {
-      if(snap.exists()) applyInfo(snap.data());
-    });
-
-  } catch(e) {
-    console.warn('Firebase not configured yet, using defaults.', e);
-    applyInfo(DEFAULT_INFO);
-    renderPhones(DEFAULT_PHONES);
-    renderServices(DEFAULT_SERVICES);
-  }
+    },
+    err => {
+      console.error('Services listener error:', err);
+      renderServices(DEFAULT_SERVICES);
+    }
+  );
 }
 
 loadData();
-  <!-- Google tag (gtag.js) -->
+</script>
+
+<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3ZRY48BGN4"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-3ZRY48BGN4');
 </script>
-</script>
+
 </body>
 </html>
